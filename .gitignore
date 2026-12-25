@@ -1,0 +1,22 @@
+# Virtual environments
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Jupyter cache
+.ipynb_checkpoints/
+
+# API keys and credentials
+.streamlit/secrets.toml
+.env
+
+# Datasets
+Data/raw/
+Data/cleaned/
+
+# Temporary files
+Thumbs.db
+~$*
