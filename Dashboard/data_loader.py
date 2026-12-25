@@ -43,7 +43,7 @@ ORDER_COLUMNS = {
 
 @st.cache_data
 def load_data() -> pd.DataFrame:
-    file_path = DATA_PATH / "orders_with_economics.csv"
+    file_path = ROOT / "Dashboard" / "data" / "orders_with_economics.csv.gz"
     if not file_path.exists():
         raise FileNotFoundError(f"Dataset not found: {file_path}")
 
@@ -68,7 +68,7 @@ def load_data() -> pd.DataFrame:
 
 @st.cache_data
 def load_experiment_data() -> dict[str, pd.DataFrame]:
-    assignment_path = RAW_PATH / "experiment_assignment.csv"
+    assignment_path = ROOT / "Dashboard" / "data" / "experiment_assignment.csv.gz"
     experiment_path = OUTPUT_PATH / "experiment"
     paths = {
         "assignment": assignment_path,
