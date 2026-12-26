@@ -21,8 +21,8 @@ From the project root, create and activate a virtual environment, install the da
 ```powershell
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r Dashboard\requirements.txt
-streamlit run Dashboard\app.py
+python -m pip install --upgrade -r Dashboard\requirements.txt
+python -m streamlit run Dashboard\app.py
 ```
 
 Streamlit prints a local URL in the terminal, usually `http://localhost:8501`.
@@ -45,6 +45,7 @@ The raw and cleaned data directories are excluded by `.gitignore`, so they may n
 | `Data\cleaned\` | Cleaned orders and order-level economics used by the dashboard |
 | `Notebook\` | Numbered notebooks for data understanding, cleaning, analysis, experiments, and forecasting |
 | `outputs\` | Generated KPI, experiment, customer-behaviour, forecasting, and chart outputs |
+| `static\` | Hero artwork served as a dashboard background image |
 | `.streamlit\config.toml` | Dashboard theme configuration |
 
 ## Run tests
