@@ -52,3 +52,6 @@ codeTextColor = "#F0F3F8"
 borderColor = "#26354D"
 primaryColor = "#A59CFF"
 linkColor = "#C2BAFF"
+
+[server]
+enableStaticServing = true

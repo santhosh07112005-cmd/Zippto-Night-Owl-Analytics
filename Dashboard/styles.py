@@ -89,19 +89,19 @@ def apply_dashboard_styles() -> None:
         }
 
         .st-key-dashboard_hero::before {
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23fbbf24'/%3E%3Cstop offset='.52' stop-color='%23fb7185'/%3E%3Cstop offset='1' stop-color='%2367e8f9'/%3E%3C/linearGradient%3E%3Cmask id='m'%3E%3Crect width='240' height='240' fill='white'/%3E%3Ccircle cx='150' cy='76' r='66' fill='black'/%3E%3C/mask%3E%3C/defs%3E%3Ccircle cx='102' cy='134' r='78' fill='url(%23g)' mask='url(%23m)'/%3E%3Cpath d='M177 47l8 19 19 8-19 8-8 19-8-19-19-8 19-8z' fill='%23ffffff'/%3E%3Ccircle cx='190' cy='133' r='7' fill='%23fbbf24'/%3E%3Ccircle cx='151' cy='34' r='5' fill='%2367e8f9'/%3E%3C/svg%3E");
+            background-image: url("/app/static/night_owl_hero.png");
             background-position: center;
             background-repeat: no-repeat;
             background-size: contain;
             content: "";
-            height: min(17rem, 42vw);
-            opacity: 0.38;
+            height: min(20rem, 42vw);
+            opacity: 0.34;
             pointer-events: none;
             position: absolute;
-            right: clamp(1rem, 8vw, 7rem);
+            right: clamp(1rem, 5vw, 5rem);
             top: 50%;
             transform: translateY(-50%);
-            width: min(17rem, 42vw);
+            width: min(24rem, 42vw);
             z-index: 0;
         }
 
@@ -115,10 +115,24 @@ def apply_dashboard_styles() -> None:
             color: #f8faff !important;
             display: flex;
             font-size: clamp(2rem, 4vw, 2.8rem);
+            flex-wrap: wrap;
             gap: 0.8rem;
             justify-content: center;
             margin-bottom: 0.45rem;
             text-align: center;
+        }
+
+        .st-key-dashboard_hero h1::after {
+            background-color: rgba(255, 255, 255, 0.9);
+            background-image: url("/app/static/night_owl_full.png");
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: contain;
+            border-radius: 1rem;
+            box-shadow: 0 8px 20px rgba(13, 24, 74, 0.3);
+            content: "";
+            flex: 0 0 3.6rem;
+            height: 4.5rem;
         }
 
         .st-key-dashboard_hero [data-testid="stHeadingIconWrapper"] {

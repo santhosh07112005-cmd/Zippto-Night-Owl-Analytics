@@ -11,8 +11,29 @@ from data_loader import load_data, load_experiment_data
 from styles import apply_dashboard_styles
 
 
+required_streamlit_apis = ("grid", "card", "echarts_chart")
+missing_streamlit_apis = [
+    api_name
+    for api_name in required_streamlit_apis
+    if not hasattr(st, api_name)
+]
+if missing_streamlit_apis:
+    st.error(
+        "This dashboard requires Streamlit 1.69 or newer. "
+        f"The active environment is missing: {', '.join(missing_streamlit_apis)}.",
+        title="Unsupported Streamlit version",
+        icon=":material/error:",
+    )
+    st.code(
+        "python -m pip install --upgrade -r Dashboard\\requirements.txt\n"
+        "python -m streamlit run Dashboard\\app.py",
+        language="powershell",
+    )
+    st.stop()
+
+
 st.set_page_config(
-    page_title="Zippto | Night Owl",
+    page_title="Zippto Night Owl Analytics",
     page_icon=":material/insights:",
     layout="wide",
     initial_sidebar_state="collapsed",
@@ -40,7 +61,7 @@ def reset_filters() -> None:
 
 with st.container(key="dashboard_surface"):
     with st.container(key="dashboard_hero"):
-        st.title("Night Owl analytics", icon=":material/bedtime:")
+        st.title("Zippto Night Owl Analytics", icon=":material/bedtime:")
         st.caption(
             "Five focused views for executive performance, customer behaviour, "
             "unit economics, delivery operations, and experiment impact."
